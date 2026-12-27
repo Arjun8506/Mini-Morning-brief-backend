@@ -13,6 +13,7 @@ const pool = new pg.Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
 });
 
 async function appliedMigrations(): Promise<Set<string>> {
