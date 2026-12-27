@@ -18,6 +18,7 @@ export const PG_POOL = 'PG_POOL';
           user: config.get('DB_USER'),
           password: config.get('DB_PASS'),
           database: config.get('DB_NAME'),
+          max: 3, // serverless: many instances share the database, so keep each pool small
           ssl: config.get('DB_SSL') === 'true' ? { rejectUnauthorized: false } : undefined,
         }),
     },
